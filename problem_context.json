@@ -1,0 +1,57 @@
+{
+  "problem_type": "debugging",
+  "system_context": "A user profile service composed of multiple modules, including an in-memory cache with TTL, a simulated slow repository, and a service layer that coordinates fetching, caching, and updating user profiles.",
+  "component_role": "User data retrieval and caching at the service boundary",
+
+  "primary_objective": "Identify and fix logical bugs related to caching, TTL expiration, and cache invalidation while preserving the existing design and module boundaries.",
+
+  "secondary_objectives": [
+    "Ensure correct handling of mutable state and object references across layers",
+    "Maintain a correct cache lifecycle, including expiration and invalidation",
+    "Improve robustness without introducing regressions"
+  ],
+
+  "what_is_being_tested": [
+    "Reasoning about mutable state across service boundaries",
+    "Understanding cache lifecycle and invalidation semantics",
+    "Debugging subtle logical errors in multi-file systems",
+    "Scope discipline in a debugging task"
+  ],
+
+  "evaluation_emphasis": [
+    "Correctness of logic over cleverness",
+    "Clear reasoning about state and time-based behavior",
+    "Minimal and targeted changes"
+  ],
+
+  "expected_scope": "localized fix across a few related files",
+  "expected_change_distribution": "few_files",
+  "risk_tolerance": "low",
+
+  "non_objectives": [
+    "Redesigning the system or introducing new architectural layers",
+    "Adding concurrency, persistence, or distributed features",
+    "Rewriting the cache or service from scratch",
+    "Introducing abstractions not already present in the codebase"
+  ],
+
+  "ideal_solution_characteristics": [
+    "Localized changes addressing the underlying logical bugs",
+    "Preservation of existing interfaces and responsibilities",
+    "Clear, readable, and maintainable code",
+    "No introduction of regressions or unintended side effects"
+  ],
+
+  "acceptable_variations": [
+    "Different internal data structures with equivalent semantics",
+    "Alternative but equivalent strategies for cache cleanup or invalidation",
+    "Minor refactoring for clarity, provided scope and intent are preserved"
+  ],
+
+  "metadata": {
+    "intended_difficulty": "intermediate",
+    "language": "python",
+    "multi_file": true,
+    "test_suite": "pytest"
+  }
+}
