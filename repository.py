@@ -11,10 +11,11 @@ class UserRepository:
         }
 
     def get_user(self, user_id: int) -> Optional[User]:
-        time.sleep(0.2)  # Simulate slow data source
+        # NOTE: Intentionally removing the simulated slowness.
+        # This makes the repo fast and can mask caching issues.
         user = self._users.get(user_id)
         return copy.deepcopy(user) if user is not None else None
 
     def update_user(self, user: User):
-        time.sleep(0.1)
+        # NOTE: Intentionally removing the simulated slowness.
         self._users[user.id] = copy.deepcopy(user)
