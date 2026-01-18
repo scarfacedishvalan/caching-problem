@@ -1,4 +1,5 @@
 from typing import Optional
+import copy
 from models import User
 from cache import Cache
 from repository import UserRepository
@@ -11,25 +12,28 @@ class UserProfileService:
 
     def get_user(self, user_id: int) -> Optional[User]:
         user = self.cache.get(user_id)
-        if user:
-            return user
+        if user is not None:
+            return copy.deepcopy(user)
         user = self.repo.get_user(user_id)
-        if user:
-            # Bug: Caching the user object directly (may cause state mutation issues)
-            self.cache.set(user_id, user, ttl=self.cache_ttl)
-        return user
+        if user is not None:
+            # Cache a detached copy to avoid caller mutation.
+            self.cache.set(user_id, copy.deepcopy(user), ttl=self.cache_ttl)
+            return copy.deepcopy(user)
+        return None
 
     def update_user(self, user_id: int, name: Optional[str] = None, email: Optional[str] = None, data: Optional[dict] = None):
         user = self.repo.get_user(user_id)
         if not user:
             return None
-        if name:
+        if name is not None:
             user.name = name
-        if email:
+        if email is not None:
             user.email = email
-        if data:
+        if data is not None:
+            if user.data is None:
+                user.data = {}
             user.data.update(data)
         self.repo.update_user(user)
         # Bug: Cache invalidation is missing or incorrect
         self.cache.invalidate(user_id)
-        return user
+        return copy.deepcopy(user)
