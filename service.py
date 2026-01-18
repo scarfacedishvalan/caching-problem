@@ -35,5 +35,5 @@ class UserProfileService:
             user.data.update(data)
         self.repo.update_user(user)
         # Bug: Cache invalidation is missing or incorrect
-        self.cache.invalidate(user_id)
+        self.cache.clear()
         return copy.deepcopy(user)
